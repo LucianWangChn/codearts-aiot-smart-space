@@ -1,0 +1,403 @@
+schema_version: "1.1"
+
+capabilities:
+  - capability_id: sensor.motion.read
+    provider: room_node_01
+    kind: SENSING
+    lifecycle: CURRENT
+    inputs: {}
+    outputs:
+      motion_detected: boolean
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: sensors.motion_detected
+    related_command: null
+    related_tool: get_state
+    preconditions:
+      - gateway.availability == ONLINE 才能作为当前事实
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: DEVICE
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: sensor.ambient_brightness_binary.read
+    provider: room_node_01
+    kind: SENSING
+    lifecycle: CURRENT
+    inputs: {}
+    outputs:
+      is_bright: boolean
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: sensors.is_bright
+    related_command: null
+    related_tool: get_state
+    preconditions:
+      - gateway.availability == ONLINE 才能作为当前事实
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: DEVICE
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: actuator.light.power.read
+    provider: room_node_01
+    kind: ACTUATION
+    lifecycle: CURRENT
+    inputs: {}
+    outputs:
+      power: ON|OFF
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: actuators.light.reported.power
+    related_command: null
+    related_tool: get_state
+    preconditions: []
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: DEVICE
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: actuator.light.power.control
+    provider: room_node_01
+    kind: ACTUATION
+    lifecycle: CURRENT
+    inputs:
+      power: ON|OFF
+    outputs:
+      status: SUCCESS|FAILED|UNKNOWN
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: actuators.light.reported.power
+    related_command: set_light
+    related_tool: set_light
+    preconditions:
+      - control_mode == REMOTE
+      - 执行后必须 get_state 回读
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: GATEWAY
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: device.control_mode.read
+    provider: room_node_01
+    kind: RUNTIME
+    lifecycle: CURRENT
+    inputs: {}
+    outputs:
+      mode: AUTO|REMOTE
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: control_mode
+    related_command: null
+    related_tool: get_state
+    preconditions: []
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: GATEWAY
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: device.control_mode.control
+    provider: room_node_01
+    kind: RUNTIME
+    lifecycle: CURRENT
+    inputs:
+      mode: AUTO|REMOTE
+    outputs:
+      status: SUCCESS|FAILED|UNKNOWN
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: control_mode
+    related_command: set_control_mode
+    related_tool: set_control_mode
+    preconditions:
+      - 执行后必须 get_state 回读
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: GATEWAY
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: automation.local.motion_dark_to_light
+    provider: room_node_01
+    kind: RUNTIME
+    lifecycle: CURRENT
+    inputs:
+      motion_detected: boolean
+      is_bright: boolean
+    outputs:
+      light_power: ON|OFF
+    source_manifest: engineering/registry/devices/room_node_01.yaml
+    contract_path: null
+    related_command: null
+    related_tool: null
+    preconditions:
+      - control_mode == AUTO
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: DEVICE
+      evidence_level: E4
+      sources:
+        - hardware/ws63/NOTES.md
+
+  - capability_id: bridge.sle_uplink
+    provider: room_node_01
+    kind: RUNTIME
+    lifecycle: TARGET
+    inputs:
+      sle_frame: SLEFrame
+    outputs:
+      attributed_device_id: string
+    source_manifest: engineering/examples/room_node_01.manifest.yaml
+    contract_path: null
+    related_command: null
+    related_tool: null
+    preconditions:
+      - SLE 桥接固件已烧录至 room_node_01
+      - env_node_01 T 节点已配对
+    verification:
+      claim: TARGET_DESIGN
+      status: PARTIAL
+      scope: BUILD
+      evidence_level: E1
+      sources:
+        - engineering/examples/room_node_01.manifest.yaml
+        - gateway/iot_gateway/sle_attribution.py
+        - gateway/tests/test_sle_attribution.py
+        - hardware/ws63/firmware/connectivity/sle_env_client.c
+        - hardware/ws63/firmware/connectivity/sle_gateway_server.c
+        - hardware/ws63/firmware/runtime/env_wire_codec.c
+        - hardware/ws63/config/device.json
+      note: ENV_NODE/ROOM_NODE 已分别通过真实 SDK clean build 与 map 隔离守卫；尚无烧录、配对、真实 SLE 帧或断链重连证据
+
+  - capability_id: sensor.temperature.read
+    provider: env_node_01
+    kind: SENSING
+    lifecycle: TARGET
+    inputs: {}
+    outputs:
+      temperature: number
+    source_manifest: engineering/examples/env_node_01.manifest.yaml
+    contract_path: sensors.temperature
+    related_command: null
+    related_tool: get_env_state
+    preconditions:
+      - AHT20 驱动已初始化
+      - SLE 桥接链路可用
+    verification:
+      claim: TARGET_DESIGN
+      status: PARTIAL
+      scope: BUILD
+      evidence_level: E1
+      sources:
+        - engineering/examples/env_node_01.manifest.yaml
+        - book/contracts/env-sensing-contract.md
+        - gateway/iot_gateway/aht20.py
+        - hardware/ws63/firmware/drivers/aht20.c
+        - hardware/ws63/firmware/app/env_node.c
+        - hardware/ws63/config/device.json
+      note: AHT20 驱动、ENV_NODE 入口和 SLE Client 已进入真实 SDK clean build；候选器件型号、接线和真实温度读数仍未验证
+
+  - capability_id: sensor.humidity.read
+    provider: env_node_01
+    kind: SENSING
+    lifecycle: TARGET
+    inputs: {}
+    outputs:
+      humidity: number
+    source_manifest: engineering/examples/env_node_01.manifest.yaml
+    contract_path: sensors.humidity
+    related_command: null
+    related_tool: get_env_state
+    preconditions:
+      - AHT20 驱动已初始化
+      - SLE 桥接链路可用
+    verification:
+      claim: TARGET_DESIGN
+      status: PARTIAL
+      scope: BUILD
+      evidence_level: E1
+      sources:
+        - engineering/examples/env_node_01.manifest.yaml
+        - book/contracts/env-sensing-contract.md
+        - gateway/iot_gateway/aht20.py
+        - hardware/ws63/firmware/drivers/aht20.c
+        - hardware/ws63/firmware/app/env_node.c
+        - hardware/ws63/config/device.json
+      note: AHT20 驱动、ENV_NODE 入口和 SLE Client 已进入真实 SDK clean build；候选器件型号、接线和真实湿度读数仍未验证
+
+  - capability_id: agent.gateway.device_state
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      device_id: string
+    outputs:
+      snapshot: DeviceSnapshot
+    source_manifest: null
+    contract_path: DeviceSnapshot
+    related_command: null
+    related_tool: get_state
+    preconditions:
+      - Gateway API 可达
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - agent/tests/test_real_adapter.cj
+
+  - capability_id: agent.gateway.device_events
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      device_id: string
+    outputs:
+      event: DeviceEvent
+    source_manifest: null
+    contract_path: DeviceEvent
+    related_command: null
+    related_tool: null
+    preconditions:
+      - Gateway SSE 端点可达
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - agent/tests/test_real_adapter.cj
+        - agent/tests/fixture_gateway.py
+      note: 已验证 SSE 心跳、分片、重连校准、退订和停止后无尾帧；实体事件链仍待验证
+
+  - capability_id: agent.gateway.light_control
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      intent: 开灯|关灯
+    outputs:
+      outcome: RunOutcome
+    source_manifest: null
+    contract_path: ToolExecutionResult
+    related_command: set_light
+    related_tool: set_light
+    preconditions:
+      - Gateway 使用 agent 控制权模式
+      - 真实控制需显式运行入口
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - agent/tests/test_real_adapter.cj
+        - agent/tests/fixture_gateway.py
+        - agent/build.ps1
+      note: Planner 到 localhost HTTP fixture 的命令、回读和不确定性语义已验证；尚未对实体设备执行 Agent 真实命令链
+
+  - capability_id: agent.gateway.env_state
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      device_id: string
+    outputs:
+      snapshot: EnvDeviceState
+    source_manifest: null
+    contract_path: EnvDeviceState
+    related_command: null
+    related_tool: get_env_state
+    preconditions:
+      - Gateway API 可达
+      - device_id 为已注册的 env-sensing 节点
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - book/contracts/env-sensing-contract.md
+        - agent/src/contract/env_state.cj
+        - agent/src/tool/get_env_state_tool.cj
+        - agent/src/tool/tool_registry.cj
+        - agent/tests/test_real_adapter.cj
+        - agent/tests/test_product_agent_service.cj
+        - gateway/iot_gateway/env_contract.py
+        - gateway/tests/test_env_contract.py
+      note: Cangjie 构建、ToolRegistry、RealGatewayAdapter environment profile 和 Product Agent 读取路径已通过 E1 fixture/单测；env_node_01 仍未绑定，不能据此宣称真实环境读数
+
+  - capability_id: agent.product.request_lifecycle
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      request_id: string
+      principal: string
+      device_id: string
+      text: string
+    outputs:
+      task_status: RECEIVED|PENDING_AUTHORIZATION|RUNNING|COMPLETED|FAILED|UNKNOWN|DENIED|NEEDS_INPUT
+    source_manifest: null
+    contract_path: book/contracts/openharmony-agent-service-contract.md
+    related_command: null
+    related_tool: null
+    preconditions:
+      - JBG_AGENT_API_TOKEN 已由部署环境注入
+      - 实体动作必须先完成独立授权
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - agent/src/service/http_server.cj
+        - agent/src/service/product_agent_application.cj
+        - agent/src/service/task_store.cj
+        - agent/tests/test_product_agent_service.cj
+        - agent/tests/test_product_agent_http.py
+      note: Cangjie --serve 与 localhost 黑盒已验证 Token、授权、主体、幂等、冲突和 UNKNOWN；TaskStore 仍为进程内，契约仍是 DRAFT，未连接正式 Gateway 或实体设备
+
+  - capability_id: agent.http_api.harmony_relay
+    provider: agent
+    kind: AGENT
+    lifecycle: CURRENT
+    inputs:
+      device_id: string
+    outputs:
+      snapshot: DeviceSnapshot
+      result: ToolExecutionResult
+      event: DeviceEvent
+    source_manifest: null
+    contract_path: DeviceSnapshot|ToolExecutionResult|DeviceEvent
+    related_command: null
+    related_tool: get_state|set_light|set_control_mode
+    preconditions:
+      - 仅通过 --serve-relay 显式启动，不得替代 Product Agent --serve
+      - JBG_AGENT_UNSAFE_RELAY_ENABLE == true
+      - JBG_AGENT_API_ADDR == 127.0.0.1
+      - GATEWAY_API_TOKEN 已由部署环境注入
+      - Gateway runtime.control_owner == agent
+    verification:
+      claim: PRESENCE
+      status: VERIFIED
+      scope: SOFTWARE
+      evidence_level: E1
+      sources:
+        - agent/src/api/agent_http_server.cj
+        - agent/src/main.cj
+        - agent/build.ps1
+      note: 仅为 loopback 诊断兼容能力，不是 OpenHarmony 正式产品路径；入口自检验证默认拒绝、显式开关和非 loopback 拒绝，既有 localhost 冒烟覆盖 health/snapshot/commands/SSE 转发与 501 语义；请求级 Token/授权、正式 Gateway 与实体设备链路仍待验

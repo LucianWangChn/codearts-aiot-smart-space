@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "profile_status": "VERIFIED_V0_2_2_GATEWAY_INTEGRATED_ON_DEVICE",
+  "device_id": "A01",
+  "asset_id": "A01",
+  "logical_device_id": "room_node_01",
+  "board_vendor": "润和",
+  "board_model": "星闪开发套件（具体版本待板卡贴纸复核）",
+  "chip": "ws63",
+  "serial": {
+    "port": "COM3",
+    "baud_rate": 115200,
+    "expected_pnp_id_regex": "^USB\\\\VID_1A86&PID_7522\\\\",
+    "ready_marker": "SMART_ROOM_BOOT",
+    "ready_timeout_seconds": 60
+  },
+  "flash": {
+    "baud_rate": 115200,
+    "reset_mode": "manual",
+    "automatic_reset_status": "UNSUPPORTED_ONBOARD_DTR_RTS_NOT_CONNECTED",
+    "reset_net": "POWER_ON_C",
+    "burn_tool_env": "WS63_BURN_TOOL"
+  },
+  "firmware": {
+    "relative_to_sdk": "output\\ws63\\fwpkg\\ws63-liteos-app\\ws63-liteos-app_all.fwpkg",
+    "source_status": "SMART_ROOM_RUNTIME_V0_2_2_VERIFIED_ON_DEVICE",
+    "version": "v0.2.2",
+    "last_verified_sha256": "4a2bf8b7c0124bccad49642ad3f1e7d5e6d326aaca21252b1e7b6d49c4e8101b"
+  },
+  "build_validation": {
+    "map_relative_to_sdk": "output\\ws63\\acore\\ws63-liteos-app\\ws63-liteos-app.map",
+    "required_patterns": [
+      "smart_room\\.c\\.obj",
+      "device_runtime\\.c\\.obj",
+      "oled_display\\.c\\.obj",
+      "wifi_station\\.c\\.obj",
+      "iotda_mqtt\\.c\\.obj",
+      "MQTTClient\\.c\\.obj",
+      "Socket\\.c\\.obj"
+    ],
+    "forbidden_patterns": [
+      "yocc_sensor_demo\\.c\\.obj",
+      "smart_light_smoke\\.c\\.obj",
+      "smart_home\\.c\\.obj",
+      "blinky_demo\\.c\\.obj"
+    ]
+  },
+  "build_profiles": {
+    "ROOM_NODE": {
+      "map_relative_to_sdk": "output\\ws63\\acore\\ws63-liteos-app\\ws63-liteos-app.map",
+      "required_patterns": [
+        "smart_room\\.c\\.obj",
+        "device_runtime\\.c\\.obj",
+        "env_wire_codec\\.c\\.obj",
+        "sle_gateway_server\\.c\\.obj",
+        "iotda_mqtt\\.c\\.obj",
+        "MQTTClient\\.c\\.obj",
+        "Socket\\.c\\.obj"
+      ],
+      "forbidden_patterns": [
+        "env_node\\.c\\.obj",
+        "aht20\\.c\\.obj",
+        "sle_env_client\\.c\\.obj",
+        "room_bridge\\.c\\.obj",
+        "sle_bridge\\.c\\.obj",
+        "yocc_sensor_demo\\.c\\.obj",
+        "smart_home\\.c\\.obj",
+        "blinky_demo\\.c\\.obj"
+      ]
+    },
+    "ENV_NODE": {
+      "map_relative_to_sdk": "output\\ws63\\acore\\ws63-liteos-app\\ws63-liteos-app.map",
+      "required_patterns": [
+        "env_node\\.c\\.obj",
+        "aht20\\.c\\.obj",
+        "env_wire_codec\\.c\\.obj",
+        "sle_env_client\\.c\\.obj"
+      ],
+      "forbidden_patterns": [
+        "smart_room\\.c\\.obj",
+        "device_runtime\\.c\\.obj",
+        "sle_gateway_server\\.c\\.obj",
+        "iotda_mqtt\\.c\\.obj",
+        "MQTTClient\\.c\\.obj",
+        "room_bridge\\.c\\.obj",
+        "sle_bridge\\.c\\.obj",
+        "blinky_demo\\.c\\.obj"
+      ]
+    }
+  },
+  "provenance": {
+    "source_type": "user_report_local_pnp_scan_course_guide_build_flash_and_hil",
+    "reported_at": "2026-08-21",
+    "note": "device_id 是烧录脚本保留的 asset_id 兼容别名；逻辑设备为 room_node_01。COM3、PIR/光敏/RGB、Wi-Fi、IoTDA MQTT 1883 与 Gateway 闭环已实测；COM 绑定每次连接仍需重新检查，OLED 页面仍需目视确认。"
+  }
+}

@@ -1,0 +1,10 @@
+*
+!.gitignore
+!rule/
+!rule/**
+!skills/
+skills/*
+!skills/*/
+!skills/*/**
+# 公开参赛源码不包含与 AIoT 无关的 PPT 制作 Skill。
+skills/make-beautiful-ppt/
