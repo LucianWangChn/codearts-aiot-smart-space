@@ -48,7 +48,7 @@ memories:
     verified_at: '2026-08-23T20:33:58+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 42220b3367d4f1318f83293b5a70b7e506c734b07833c2c05de02b556dcfcf31
     artifact: null
   - kind: DEVICE_OBSERVATION
@@ -60,7 +60,7 @@ memories:
     verified_at: '2026-08-21T21:12:28+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: hil/20260821-211228-2390af84
@@ -120,7 +120,7 @@ memories:
     verified_at: '2026-08-23T20:33:58+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 993ac4a7ad0196f97ed09891880d599a92bd2828d0062c0c1d0aff2ef32e8f5f
     artifact: null
   - kind: DEVICE_OBSERVATION
@@ -132,7 +132,7 @@ memories:
     verified_at: '2026-08-21T21:12:28+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: hil/20260821-211228-2390af84
@@ -190,7 +190,7 @@ memories:
     verified_at: '2026-08-23T20:33:58+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 13f120f555db982c1853a7cb8dfdd7af0800a19142a372e6612b9c31708dafe5
     artifact: null
   - kind: CLOUD_OBSERVATION
@@ -202,7 +202,7 @@ memories:
     verified_at: '2026-08-21T17:12:07+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: cloud/20260821-171207-69ba0c7b
@@ -262,7 +262,7 @@ memories:
     verified_at: '2026-08-21T16:48:21+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: serial/20260821-164821-041f1a6f
@@ -276,7 +276,7 @@ memories:
     verified_at: '2026-08-21T21:12:28+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: presence-roundtrip.json
@@ -336,7 +336,7 @@ memories:
     verified_at: '2026-08-24T02:10:08+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: cde514faa2bb5ec8abc11ae6483b10ab43704303d2f3231c889fffc0cb8dacb7
     artifact: null
   - kind: TEST
@@ -348,7 +348,7 @@ memories:
     verified_at: '2026-08-24T02:10:08+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: cde514faa2bb5ec8abc11ae6483b10ab43704303d2f3231c889fffc0cb8dacb7
     artifact: null
   limitations:
@@ -409,7 +409,7 @@ memories:
     verified_at: '2026-08-23T20:33:58+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: f02be518015e0c64e8a006b5841ff69b8526538c3da7327b68dd6c1ae409d482
     artifact: null
   - kind: TEST
@@ -421,7 +421,7 @@ memories:
     verified_at: '2026-08-24T02:10:08+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: cde514faa2bb5ec8abc11ae6483b10ab43704303d2f3231c889fffc0cb8dacb7
     artifact: null
   - kind: CLOUD_OBSERVATION
@@ -433,7 +433,7 @@ memories:
     verified_at: '2026-08-21T17:12:07+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 05c242184b3d24e095826a4905b970a342e3eb58999d3f9328a1896661629fb4
     artifact:
       evidence_id: cloud/20260821-171207-69ba0c7b
@@ -497,7 +497,7 @@ memories:
     verified_at: '2026-08-24T04:42:29+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: cd2a2748100e93993ddc558a62f0111086529f76a6d070c2761673d43f62adac
     artifact: null
   limitations:
@@ -562,7 +562,7 @@ memories:
     verified_at: '2026-08-23T23:06:01+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: b23646c9b5d7e0e57705bdcd235ac0eb8ee565128c0cc7c255549b8703da09ab
     artifact: null
   - kind: TEST
@@ -574,7 +574,7 @@ memories:
     verified_at: '2026-08-24T13:09:35+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 9fb379ffe0d9275d559f648210d6466280fd5a96c33c8cbd274f2c763ffb7574
     artifact: null
   - kind: INCIDENT_REPORT
@@ -586,7 +586,7 @@ memories:
     verified_at: '2026-08-23T23:45:50+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: b23646c9b5d7e0e57705bdcd235ac0eb8ee565128c0cc7c255549b8703da09ab
     artifact: null
   limitations:
@@ -652,7 +652,7 @@ memories:
     verified_at: '2026-08-24T02:12:24+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 9a615d4b7d1fadb6384600a0c419bee5d62b35c314383c92362c1b81f2fbeef3
     artifact: null
   - kind: TEST
@@ -664,7 +664,7 @@ memories:
     verified_at: '2026-08-24T02:12:24+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 9a615d4b7d1fadb6384600a0c419bee5d62b35c314383c92362c1b81f2fbeef3
     artifact: null
   - kind: TEST
@@ -676,7 +676,7 @@ memories:
     verified_at: '2026-08-24T02:12:24+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: e37afd0fb574f72389c863674f75c55929bcadd57a83c1db6350bd6d8f6143e3
     artifact: null
   limitations:
@@ -787,7 +787,7 @@ memories:
     verified_at: '2026-08-24T13:09:35+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 5dfe22e1b7bec11ba10bc3835a9269cf244963ce217faabacf325ab1dd630781
     artifact: null
   - kind: TEST
@@ -800,7 +800,7 @@ memories:
     verified_at: '2026-08-24T13:37:32+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: d6edd5bd387612887f8e6f64e246d2c0ee5f35bc0678ae60a36e03c2b9630c8c
     artifact: null
   - kind: INCIDENT_REPORT
@@ -812,7 +812,7 @@ memories:
     verified_at: '2026-08-24T08:08:52+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 2bffde4e355d06894234ed8ba9b4e7a3c8e1dd7017d41ee63f1ee36c352b93b9
     artifact: null
   - kind: INCIDENT_REPORT
@@ -826,7 +826,7 @@ memories:
     verified_at: '2026-08-24T15:28:34+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: bcd092ed2e47bc11087648c5134f173ee186900965c6d33a187b942064cdf024
     artifact: null
   - kind: INCIDENT_REPORT
@@ -839,7 +839,7 @@ memories:
     verified_at: '2026-08-24T14:55:29+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: bcd092ed2e47bc11087648c5134f173ee186900965c6d33a187b942064cdf024
     artifact:
       evidence_id: codearts/20260824-143857-2d4f13c18ab3
@@ -855,7 +855,7 @@ memories:
     verified_at: '2026-08-24T13:37:32+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 322f44a847f4e5662ffea0b0ba70122736f89d83cfe7fa4e8e5494c631d9e8c6
     artifact: null
   limitations:
@@ -925,7 +925,7 @@ memories:
     verified_at: '2026-08-24T04:42:29+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 2fffc6abe57cc815acf15fd090338ec95bd8f433b020984ae5901f1760d80301
     artifact: null
   limitations:
@@ -999,7 +999,7 @@ memories:
     verified_at: '2026-08-24T04:39:19+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: e1b8758cf7eecb322462def2980782693dde1cc1e2c62b39506ce4d9bd8586d2
     artifact: null
   - kind: SOURCE_REVIEW
@@ -1012,7 +1012,7 @@ memories:
     verified_at: '2026-09-02T22:50:00+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 5f6c96d7b93c0ff74d3759499a98e13a279f1f31172fc3b76459122878d6d173
     artifact: null
   - kind: SOURCE_REVIEW
@@ -1024,7 +1024,7 @@ memories:
     verified_at: '2026-09-02T22:50:00+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 5f6c96d7b93c0ff74d3759499a98e13a279f1f31172fc3b76459122878d6d173
     artifact: null
   limitations:
@@ -1095,7 +1095,7 @@ memories:
     verified_at: '2026-08-24T07:13:51+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: a739baf61f71099a52d5a940288c0e39dcc871a7317b75dce8ab0c4670f35d66
     artifact: null
   - kind: TEST
@@ -1108,7 +1108,7 @@ memories:
     verified_at: '2026-08-24T13:37:32+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 322f44a847f4e5662ffea0b0ba70122736f89d83cfe7fa4e8e5494c631d9e8c6
     artifact: null
   - kind: INCIDENT_REPORT
@@ -1120,7 +1120,7 @@ memories:
     verified_at: '2026-08-24T13:09:35+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 4e20eac1ec15612c9d1c70ff0f4bc8556ff8b4ec7c17bae230e8f7104586431e
     artifact: null
   - kind: TEST
@@ -1133,7 +1133,7 @@ memories:
     verified_at: '2026-08-24T13:37:32+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: d6edd5bd387612887f8e6f64e246d2c0ee5f35bc0678ae60a36e03c2b9630c8c
     artifact: null
   limitations:
@@ -1198,7 +1198,7 @@ memories:
     verified_at: '2026-08-24T08:34:12+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: c0a4b7c73214a045ef1418af766196f043f2d96153b5be8a3c552d1a471dbe8b
     artifact: null
   - kind: SOURCE_REVIEW
@@ -1211,7 +1211,7 @@ memories:
     verified_at: '2026-08-24T13:30:31+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 7828cb3114f1a8bd4f9100a0954557f0877ba141a26eb6becc998fd28c7f8aec
     artifact: null
   limitations:
@@ -1276,7 +1276,7 @@ memories:
     verified_at: '2026-08-24T08:08:52+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: fcfd19e171a16ac8aeeb1144c740d8fca6e77a04b9e337e66ed5d5a57f06532c
     artifact: null
   limitations:
@@ -1338,7 +1338,7 @@ memories:
     verified_at: '2026-08-24T08:08:52+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: c0a4b7c73214a045ef1418af766196f043f2d96153b5be8a3c552d1a471dbe8b
     artifact: null
   limitations:
@@ -1400,7 +1400,7 @@ memories:
     verified_at: '2026-08-24T08:08:52+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: c0a4b7c73214a045ef1418af766196f043f2d96153b5be8a3c552d1a471dbe8b
     artifact: null
   limitations:
@@ -1473,7 +1473,7 @@ memories:
     verified_at: '2026-08-24T13:09:35+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 8b4666897a55e401ca264623aa9120b53c4b3ee39f2bb6ccb28586e8178b1bbc
     artifact: null
   - kind: SOURCE_REVIEW
@@ -1486,7 +1486,7 @@ memories:
     verified_at: '2026-08-24T15:28:34+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 887f4b4f929ef5a3895a79673e476262b7ae2ef6f394a661364daa37764ab3ff
     artifact: null
   - kind: INCIDENT_REPORT
@@ -1498,7 +1498,7 @@ memories:
     verified_at: '2026-08-24T14:55:29+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 4bb3d173d5875b7c54e4751ca1ef4e623ea3d7d76b7e812059c20a8322aa4311
     artifact:
       evidence_id: codearts/20260824-143857-2d4f13c18ab3
@@ -1513,7 +1513,7 @@ memories:
     verified_at: '2026-08-24T13:09:35+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 9fb379ffe0d9275d559f648210d6466280fd5a96c33c8cbd274f2c763ffb7574
     artifact: null
   limitations:
@@ -1589,7 +1589,7 @@ memories:
     verified_at: '2026-08-24T13:30:31+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: d346f287d4b3f87f30a8f3f2cc33d5f05c8e33e42b5120121314f4aae0e71200
     artifact: null
   - kind: TEST
@@ -1601,7 +1601,7 @@ memories:
     verified_at: '2026-08-24T13:30:31+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: edc7bb174ae971e87fc6f6acdb64c94c0ac394c3883a7bbabc94d58fdccfe66f
     artifact: null
   - kind: TEST
@@ -1613,7 +1613,7 @@ memories:
     verified_at: '2026-08-24T13:30:31+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: edc7bb174ae971e87fc6f6acdb64c94c0ac394c3883a7bbabc94d58fdccfe66f
     artifact: null
   - kind: TEST
@@ -1626,7 +1626,7 @@ memories:
     verified_at: '2026-08-24T13:30:31+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: edc7bb174ae971e87fc6f6acdb64c94c0ac394c3883a7bbabc94d58fdccfe66f
     artifact: null
   - kind: INCIDENT_REPORT
@@ -1638,7 +1638,7 @@ memories:
     verified_at: '2026-08-24T15:26:04+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 4bb3d173d5875b7c54e4751ca1ef4e623ea3d7d76b7e812059c20a8322aa4311
     artifact: null
   - kind: INCIDENT_REPORT
@@ -1651,7 +1651,7 @@ memories:
     verified_at: '2026-08-24T14:55:29+08:00'
     repository_revision:
       kind: WORKTREE
-      commit: null
+      commit: 3ddc9b22f72b94d9d6d22b5448bea29500e41bd2
       content_sha256: 4bb3d173d5875b7c54e4751ca1ef4e623ea3d7d76b7e812059c20a8322aa4311
     artifact:
       evidence_id: codearts/20260824-143857-2d4f13c18ab3
