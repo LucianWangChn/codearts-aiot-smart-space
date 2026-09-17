@@ -10,6 +10,8 @@
 | `agent/` | Product Agent（Cangjie）：四接口 requests/authorizations/tasks/snapshot、授权门、Planner/Tool/Memory、RealGatewayAdapter | `agent/build.ps1 -Tests`、`agent/run.ps1` |
 | `gateway/` | Python 边缘网关：IoTDA MQTT 接入、状态聚合、control_owner 权限守卫、命令路由、HTTP/SSE Agent API | `gateway/run.ps1 -Action Serve -CredentialDir <外部凭据目录>`；依赖见 `gateway/requirements.txt` |
 | `harmony/` | OpenHarmony（ArkTS）中控 Stage/HAP 工程：设备看板、Agent 对话、任务与授权（仅消费 Agent 四接口） | DevEco 打开；依赖见 `oh-package.json5` |
+| `voice/` | 小星语音链路：端侧 KWS 工具、SIS 流式 ASR/TTS 与局域网 WebSocket relay | `python -m voice.doctor`；模型、凭据与 SDK 仅放 `.local/` |
+| `demo/` | 本机运行编排：偏好存储、CodeArts `PLAN_ONLY` 入口、启动恢复脚本 | `demo/start_xingju_ai.ps1` |
 | `hardware/` | WS63 星闪固件（ROOM_NODE/ENV_NODE profile）：PIR/灯/传感器、SLE 链路、IoTDA MQTT | `hardware/ws63/workflow.ps1 -Action Build` |
 | `engineering/` | CodeArts 工程底座：Device Manifest / Capability-Interface Registry / Schema / Validator / Doctor / Engineering Memory / 模板与校验 | `python engineering/scripts/validate_engineering.py`；依赖见 `engineering/requirements.txt` |
 | `.codeartsdoer/` | CodeArts 智能体项目规则与技能（Rules/Skills），展示"使用码道 CodeArts 完成开发与验证"的工程化方式 | |

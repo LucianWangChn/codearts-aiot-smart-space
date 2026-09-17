@@ -1,12 +1,17 @@
 # CodeArts AIoT 智慧空间自主决策系统
 
-面向真实开发板、真实传感器和真实执行器的端云协同 AIoT 工程。项目以智慧空间为载体，连接 Product Agent、华为云 IoTDA、网关、WS63 设备与鸿蒙中控，展示用户目标到设备动作、状态反馈的闭环服务。
+面向真实开发板、传感器和执行器的端云协同 AIoT 工程。系统连接 Product Agent、华为云 IoTDA、边缘网关、WS63 节点与 OpenHarmony 中控，提供从自然语言请求、授权与任务回读，到设备状态反馈的完整软件链路。
 
-本仓库公开比赛源码、六项 CodeArts 工程 Skill、配置样例与闭环演示视频；不包含任何云端凭据、设备密钥、个人配置或构建缓存。
+本仓库仅包含可公开复现的源码、配置样例、工程规则与测试；不包含云端凭据、设备密钥、个人配置、签名材料、模型二进制、构建缓存或运行日志。
 
-## 闭环演示
+## 本次补全能力
 
-完整演示视频见 [`evidence/closed-loop-demo.mp4`](evidence/closed-loop-demo.mp4)，证据说明见 [`docs/DEMO_EVIDENCE.md`](docs/DEMO_EVIDENCE.md)。视频用于展示一次完整的端云协同闭环，不替代仓库内的构建、配置和代码验证步骤。
+- 小星语音链路：端侧 KWS 门控、局域网 relay、华为 SIS 流式 ASR/TTS，以及手动唤醒保底入口。
+- 偏好管理：保存温度、灯光、亮度与窗帘偏好；例如“我喜欢 25° 的空调”会被规范化保存为 `25 °C`。
+- CodeArts 接入：将新增设备需求提交为受约束的 `PLAN_ONLY` 工程规划，保留人工审查边界。
+- 运行恢复：Windows 一键启动、服务端口校验、设备上线后的安全基线恢复，以及可逆的干净工作桌面脚本。
+
+语音模型和本地运行时的准备方式见 [`voice/README.md`](voice/README.md)；完整源码包结构与构建入口见 [`CODE_PACKAGE_GUIDE.md`](CODE_PACKAGE_GUIDE.md)。
 
 ## 码道 / CodeArts 快速上手
 
@@ -36,7 +41,9 @@ AK/SK、CLI 缓存、session export 和 raw JSONL 只留在 Git 忽略的本机�
 | [`hardware/`](hardware/) | 实体硬件固件、配置、构建烧录与测试 | WS63 实板已接入 IoTDA/Gateway |
 | [`gateway/`](gateway/) | Python 真实 IoTDA Gateway；Node.js 离线模拟参考 | 现役实板基线闭环已验证，多设备 Runtime 为 E1；2026-08-24 云端只读 Doctor 与应用侧 MQTT 双 Topic 订阅验证通过 |
 | [`agent/`](agent/) | 契约模型、Mock/Real Adapter、Planner、Tool、Memory 与场景测试 | Product Agent 四接口与 RealGatewayAdapter 已完成 localhost E1；非默认诊断 relay 10/10 软件验证，正式 Gateway/实体链待验 |
-| [`harmony/`](harmony/) | OpenHarmony / ArkTS 交互界面 | 正式产品客户端只消费 Product Agent 四接口，unsigned HAP 构建 E1；诊断 relay 兼容路径已做 SSE 重连/轮询 hardening，待签名、安装和真机互操作 |
+| [`harmony/`](harmony/) | OpenHarmony / ArkTS 中控 | Product Agent 四接口客户端、端侧 KWS 与局域网语音会话；模型资产与签名材料由本机部署准备 |
+| [`voice/`](voice/) | 语音服务 | SIS 流式 ASR/TTS、WebSocket relay、KWS 工具与离线回归 |
+| [`demo/`](demo/) | 本机运行编排 | 偏好存储、CodeArts 规划入口、服务启动/恢复脚本与测试 |
 
 ## 当前入口
 
@@ -61,4 +68,4 @@ pwsh -File .\gateway\run.ps1 -Action Serve -CredentialDir <华为云凭据目录
 node .\gateway\tests\run.js # 无硬件时运行 Node.js 模拟参考测试
 ```
 
-WS63 `v0.2.2` 已完成实板烧录、IoTDA 上报/命令/回读、Gateway 双向接入和 `command_result` 契约修复验收。Product Agent 到 localhost 假 Gateway 的 stdx HTTP/SSE 软件链，以及 Harmony 只消费 Product Agent 四接口的 unsigned HAP 构建均已通过 E1；这不等于 OpenHarmony → Product Agent 四接口 → 正式 Python Gateway → IoTDA → 实体 WS63 的 E5。仓库 CodeArts 持证入口已通过真实 CLI `26.8.8` 的 Launcher → Doctor → Runner → checker 只读审计，最新 evidence 为 `20260824-143857-2d4f13c18ab3`。当前仍只支持固定模板、默认 sandbox 的 `READ_ONLY_AUDIT`；checker 和环境白名单不是 OS 安全边界，也不等于 Product Agent 已能自动执行 APPLY。固件身份与实板证据见 [`hardware/ws63/NOTES.md`](hardware/ws63/NOTES.md)，当前边界见 [`book/CURRENT_STATE.md`](book/CURRENT_STATE.md)。
+所有实体设备、云端凭据、签名材料与模型二进制都应在本机按模块文档配置。构建成功、接口测试通过和实体设备闭环属于不同验证层级，当前能力边界以 [`book/CURRENT_STATE.md`](book/CURRENT_STATE.md) 为准。

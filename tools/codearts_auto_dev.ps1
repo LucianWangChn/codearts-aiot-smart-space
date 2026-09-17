@@ -1,21 +1,25 @@
-# codearts_auto_dev.ps1 - auto type prompt into CodeArts Agent chat (ASCII only)
-# Triggered from tablet via semantic_bridge.py. Verified 2026-09-03.
+# codearts_auto_dev.ps1 - auto type and submit PLAN_ONLY prompt into CodeArts Agent.
+# Triggered from tablet via semantic_bridge.py. Verified base UI automation 2026-09-03.
 # Sequence:
 #   1. ensure CodeArts Agent is running (start if needed)
 #   2. force window to foreground (minimize->restore->SetForegroundWindow->AppActivate)
 #   3. Alt+U to open CodeArts chat panel
 #   4. click chat input at (1100, 800) in scaled coords
 #   5. paste prompt from clipboard
-#   6. screenshot to desktop (ready for manual Enter)
-# NOTE: no auto Enter; user presses Enter in CodeArts to send (for video demo).
+#   6. screenshot the ready state
+#   7. press Enter automatically and screenshot the submitted state
+# NOTE: the prompt itself is PLAN_ONLY, so auto Enter starts planning only; it does
+# not authorize coding, cloud mutation, flashing, or physical-device operations.
 # IMPORTANT: keep this file ASCII-only. Windows PowerShell 5.1 reads .ps1 with
-# the ANSI codepage (GBK); any UTF-8 multibyte comment corrupts line parsing.
+# the ANSI codepage (GBK); any UTF-8 multibyte comment can corrupt line parsing.
 
 param(
     [string]$Prompt = "",
     [string]$PromptFile = "",
     [string]$WorkDir = "",
-    [int]$ScreenshotDelaySeconds = 10
+    [string]$CodeArtsAgentPath = $env:CODEARTS_AGENT_EXE,
+    [int]$ScreenshotDelaySeconds = 10,
+    [switch]$ManualEnter
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,8 +38,24 @@ public class W32CA {
 "@
 Add-Type -AssemblyName System.Drawing
 
-$agentExe = "D:\CodeArts Agent\codearts-agent.exe"
 $wshell = New-Object -ComObject WScript.Shell
+
+function Resolve-CodeArtsAgent([string]$Requested) {
+    $candidates = @(
+        $Requested,
+        (Get-Command 'codearts-agent.exe' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1),
+        (Join-Path $env:LOCALAPPDATA 'Programs\CodeArts Agent\codearts-agent.exe'),
+        (Join-Path $env:ProgramFiles 'CodeArts Agent\codearts-agent.exe')
+    )
+    foreach ($candidate in $candidates) {
+        if (-not [string]::IsNullOrWhiteSpace($candidate) -and (Test-Path -LiteralPath $candidate -PathType Leaf)) {
+            return [IO.Path]::GetFullPath($candidate)
+        }
+    }
+    throw 'CodeArts Agent executable not found. Set CODEARTS_AGENT_EXE or pass -CodeArtsAgentPath.'
+}
+
+$agentExe = Resolve-CodeArtsAgent $CodeArtsAgentPath
 
 function Get-AgentWindow {
     Get-Process -Name "codearts-agent" -ErrorAction SilentlyContinue |
@@ -131,7 +151,10 @@ $title = $window.MainWindowTitle
 Write-Output ("window title: " + $title)
 if ($title -match "Welcome|welcome" -and -not [string]::IsNullOrWhiteSpace($WorkDir)) {
     Write-Output "welcome page; opening repo folder..."
-    $cli = "D:\CodeArts Agent\bin\codearts-agent.cmd"
+    $cli = Join-Path (Split-Path -Parent $agentExe) 'bin\codearts-agent.cmd'
+    if (-not (Test-Path -LiteralPath $cli -PathType Leaf)) {
+        throw "CodeArts workspace launcher not found next to executable: $cli"
+    }
     Start-Process -FilePath $cli -ArgumentList "-r `"$WorkDir`"" -Wait:$false
     Start-Sleep -Seconds 15
     $window = Get-AgentWindow
@@ -166,8 +189,23 @@ Start-Sleep -Milliseconds 600
 Start-Sleep -Seconds 2
 Write-Output "pasted prompt"
 
-# 7. screenshot (prompt ready, awaiting manual Enter)
+# 7. capture the ready state
 $preShot = Join-Path $env:USERPROFILE ("Desktop\codearts_auto_ready_" + (Get-Date -Format 'HHmmss') + ".png")
 Save-Screenshot $window $preShot | Out-Null
 Write-Output ("ready screenshot: " + $preShot)
-Write-Output "PROMPT_READY_IN_INPUT (press Enter in CodeArts to send)"
+
+if ($ManualEnter) {
+    Write-Output "PROMPT_READY_IN_INPUT (ManualEnter requested)"
+    exit 0
+}
+
+# 8. submit automatically. PLAN_ONLY keeps this side-effect-free beyond planning.
+[System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+Write-Output "pressed Enter (PLAN_ONLY submitted)"
+Start-Sleep -Seconds 2
+
+$postShot = Join-Path $env:USERPROFILE ("Desktop\codearts_auto_submitted_" + (Get-Date -Format 'HHmmss') + ".png")
+Save-Screenshot $window $postShot | Out-Null
+Write-Output ("submitted screenshot: " + $postShot)
+Write-Output "PROMPT_SUBMITTED_PLAN_ONLY"
+exit 0
