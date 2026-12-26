@@ -20,8 +20,16 @@ class IoTDAError(RuntimeError):
 
 
 class IoTDAClient:
-    def __init__(self, config: GatewayConfig) -> None:
-        config.require_cloud_api()
+    def __init__(self, config: GatewayConfig, *, signed_devices: bool = False) -> None:
+        self._signed_api = None
+        if signed_devices:
+            try:
+                from .signed_device_api import SignedDeviceApi
+            except ImportError as exc:
+                raise ValueError("install gateway/requirements-iotda-sdk.txt for SDK authentication") from exc
+            self._signed_api = SignedDeviceApi(config)
+        else:
+            config.require_cloud_api()
         self.config = config
         self._token = ""
         self._token_expires_at = 0.0
@@ -29,9 +37,13 @@ class IoTDAClient:
         self._ssl_context = ssl.create_default_context()
 
     def get_device(self, device_id: str) -> dict[str, Any]:
+        if self._signed_api is not None:
+            return self._signed_api.get_device(device_id)
         return self._request("GET", self._device_path(device_id))
 
     def get_shadow(self, device_id: str) -> dict[str, Any]:
+        if self._signed_api is not None:
+            return self._signed_api.get_shadow(device_id)
         return self._request("GET", self._device_path(device_id) + "/shadow")
 
     def list_devices(self, product_id: str = "") -> list[dict[str, Any]]:
@@ -62,6 +74,8 @@ class IoTDAClient:
         command_name: str,
         paras: dict[str, Any],
     ) -> dict[str, Any]:
+        if self._signed_api is not None:
+            return self._signed_api.send_command(device_id, service_id, command_name, paras)
         return self._request(
             "POST",
             self._device_path(device_id) + "/commands",

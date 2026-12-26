@@ -94,15 +94,22 @@ def main(argv: list[str] | None = None) -> int:
 def _components(config: GatewayConfig) -> tuple[ContractCodec, IoTDAClient, CommandExecutor]:
     config.require_device()
     codec = ContractCodec(REPO_ROOT / "book" / "contracts" / "device-contract.schema.json")
-    client = IoTDAClient(config)
+    client = _device_client(config)
     ledger = CommandLedger(DEFAULT_LOCAL_ROOT / "command-ledger.json")
     return codec, client, CommandExecutor(client, config, ledger)
+
+
+def _device_client(config: GatewayConfig) -> IoTDAClient:
+    mode = os.getenv("GATEWAY_IOTDA_AUTH", "iam").strip().lower()
+    if mode not in {"iam", "sdk"}:
+        raise ValueError("GATEWAY_IOTDA_AUTH must be iam or sdk")
+    return IoTDAClient(config, signed_devices=True) if mode == "sdk" else IoTDAClient(config)
 
 
 def _doctor(config: GatewayConfig) -> int:
     config.require_device()
     config.require_mqtt()
-    client = IoTDAClient(config)
+    client = _device_client(config)
     device = client.get_device(config.cloud_device_id)
     shadow = client.get_shadow(config.cloud_device_id)
     _emit(

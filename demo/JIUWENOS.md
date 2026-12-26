@@ -27,6 +27,8 @@ $env:Path = "$(Join-Path (Get-Location) '.venv\Scripts');$env:Path"
 .\gateway\run.ps1 -Action Serve -ControlOwner agent -Config .local/gateway/config.json
 ```
 
+Gateway 默认使用 IAM 认证。如果部署账号使用华为云 AK/SK，可为设备运行接口启用官方 SDK。安装 `gateway/requirements-iotda-sdk.txt`，设置 `GATEWAY_IOTDA_AUTH=sdk`，由部署环境注入 `HUAWEICLOUD_ACCESS_KEY_ID` 和 `HUAWEICLOUD_SECRET_ACCESS_KEY`。使用已有 IoTDA 项目 ID、实例 ID 和授权设备映射。应用侧 MQTT 配置仍独立，使用 `IOTDA_APP_ACCESS_KEY` 和 `IOTDA_APP_ACCESS_CODE`。本次使用 SDK 通过只读 Doctor，目标设备当时离线。
+
 第二个终端启动仓颉 Product Agent。`JBG_AGENT_API_TOKEN` 和 `GATEWAY_API_TOKEN` 是两个不同的本机服务访问凭据，分别由调用双方共享。
 
 ```powershell

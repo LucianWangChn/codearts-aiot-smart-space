@@ -52,6 +52,8 @@ IAM 密码、应用侧 Access Key / Access Code 只能通过环境变量或 `-Cr
 
 ## 标准流程
 
+默认采用 IAM 密码方式访问 IoTDA 应用侧 REST 服务。设备运行也支持官方 SDK 的 AK/SK 签名。安装 `requirements-iotda-sdk.txt`，在 Gateway 进程设置 `GATEWAY_IOTDA_AUTH=sdk`，并注入 `HUAWEICLOUD_ACCESS_KEY_ID` 和 `HUAWEICLOUD_SECRET_ACCESS_KEY`。SDK 支持 Doctor、设备查询、命令与影子回读，持续沿用已有的设备清单、命令准入、去重和不确定结果处理。云模型同步仍使用原有 IAM 入口。应用侧 MQTT 认证配置独立于这两种 REST 方式。
+
 ```powershell
 # 1. 只读检查
 pwsh -File .\gateway\run.ps1 -Action Doctor -CredentialDir <华为云凭据目录>

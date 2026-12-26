@@ -1,0 +1,2 @@
+huaweicloudsdkcore==3.1.228
+huaweicloudsdkiotda==3.1.228
