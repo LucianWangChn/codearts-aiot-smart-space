@@ -41,6 +41,7 @@ harmony/build/
 __pycache__/
 *.py[cod]
 .venv/
+/logs/
 # pip 意外残留的临时构建目录（安装中断时可能出现在仓库根）。
 pip-*/
 

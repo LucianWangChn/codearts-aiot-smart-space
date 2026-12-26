@@ -47,6 +47,7 @@ $env:JBG_GATEWAY_BASE_URL = "http://127.0.0.1:8787"
 - openJiuwen ReActAgent 根据自然语言选择 `read_light_state` 或 `prepare_light_change`。后者只向 Product Agent 申请任务。
 - 人工确认发生在 CLI。Product Agent 校验调用身份和待授权任务，再按已有 Planner、Policy、Tool 和 Gateway 运行，最后返回回读结果。
 - CLI 报告任务 ID、终态、设备可用性、状态序号及回读年龄。网络异常时按任务 ID 查询，不重复提交授权。离线或过期状态以原系统反馈为准。
+- openJiuwen 默认写入本地 `logs/`。这些运行日志已设为 Git 忽略，评审证据使用脱敏后的任务字段。
 - 原有鸿蒙界面、星闪固件和工程 Skill 属于项目基线。本入口只覆盖 CLI 灯光场景，调用的是 agent-core 的单 Agent 能力。
 
 ## 当前验证
