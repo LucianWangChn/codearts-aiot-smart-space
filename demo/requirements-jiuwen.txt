@@ -1,0 +1,2 @@
+openjiuwen==0.1.23.post1
+httpx==0.29.0

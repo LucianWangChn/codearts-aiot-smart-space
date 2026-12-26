@@ -4,6 +4,10 @@
 
 本仓库仅包含可公开复现的源码、配置样例、工程规则与测试；不包含云端凭据、设备密钥、个人配置、签名材料、模型二进制、构建缓存或运行日志。
 
+## 星居 JiuwenOS 演示入口
+
+`demo/jiuwen_space_agent.py` 使用 openJiuwen agent-core 的 ReActAgent 理解自然语言并选择设备工具。设备授权、执行和状态校验沿用以下工程的仓颉 Product Agent 与 Gateway。部署步骤与验证范围见 [JiuwenOS 部署说明](demo/JIUWENOS.md)。
+
 ## 本次补全能力
 
 - 小星语音链路：端侧 KWS 门控、局域网 relay、华为 SIS 流式 ASR/TTS，以及手动唤醒保底入口。
