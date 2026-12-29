@@ -1,6 +1,25 @@
 # 星居 JiuwenOS 部署说明
 
-星居 JiuwenOS 面向教学实验室的设备互联。当前九问入口支持灯光状态查询和经人工授权的开关控制，复用本项目原有的设备契约与执行链路。
+星居 JiuwenOS 面向教学实验室的设备互联，提供云端只读诊断和带人工授权的灯光控制。
+
+## 独立运行设备诊断
+
+设备诊断只需要 Python 3.11–3.13、支持工具调用的 OpenAI 兼容 HTTPS 模型服务，以及有设备查询和影子读取权限的 IoTDA 应用侧账号。Windows PowerShell 在仓库根目录执行。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r demo/requirements-jiuwen.txt -r gateway/requirements-iotda-sdk.txt
+New-Item -ItemType Directory -Path .local/gateway -Force
+Copy-Item gateway/config.example.json .local/gateway/config.json
+```
+
+在本机配置中填写 IoTDA endpoint、项目 ID、实例 ID、云端设备 ID、产品 ID 和服务 ID。由本机安全环境注入 `HUAWEICLOUD_ACCESS_KEY_ID`、`HUAWEICLOUD_SECRET_ACCESS_KEY`、`JIUWEN_MODEL_API_KEY`、`JIUWEN_MODEL_BASE_URL` 和 `JIUWEN_MODEL`。
+
+```powershell
+.\.venv\Scripts\python.exe -m demo.jiuwen_device_diagnostics
+```
+
+输入“请核对实验室灯光节点是否在线，并区分当前设备状态与设备影子。”CLI 显示工具调用结果和自然语言诊断。输入 `/exit` 退出。
 
 ## 运行环境
 
@@ -52,6 +71,6 @@ $env:JBG_GATEWAY_BASE_URL = "http://127.0.0.1:8787"
 - openJiuwen 默认写入本地 `logs/`。这些运行日志已设为 Git 忽略，评审证据使用脱敏后的任务字段。
 - 原有鸿蒙界面、星闪固件和工程 Skill 属于项目基线。本入口只覆盖 CLI 灯光场景，调用的是 agent-core 的单 Agent 能力。
 
-## 当前验证
+## 验证
 
-真实模型通过 openJiuwen 调用了设备工具。仓颉 Product Agent 本机黑盒测试和九问 CLI 到 Product Agent 的联调已通过。联调覆盖灯光状态读取、拒绝授权无设备命令、批准后回读一致，使用本地测试网关。实体运行与持续 30 分钟验收需要连通实际 WS63 节点后复测。
+设备诊断通过真实模型和 IoTDA 云端设备接口运行。仓颉 Product Agent 本机黑盒测试和九问 CLI 联调覆盖灯光状态读取、拒绝授权以及批准后回读。控制联调环境使用本地测试网关。

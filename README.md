@@ -6,7 +6,7 @@
 
 ## 星居 JiuwenOS 演示入口
 
-`demo/jiuwen_space_agent.py` 使用 openJiuwen agent-core 的 ReActAgent 理解自然语言并选择设备工具。设备授权、执行和状态校验沿用以下工程的仓颉 Product Agent 与 Gateway。部署步骤与验证范围见 [JiuwenOS 部署说明](demo/JIUWENOS.md)。
+`demo/jiuwen_device_diagnostics.py` 使用 openJiuwen ReActAgent 查询实验室节点的 IoTDA 在线状态和设备影子。需要控制灯光时，`demo/jiuwen_space_agent.py` 连接仓颉 Product Agent 与 Gateway，接收操作员授权并回读结果。 [JiuwenOS 部署说明](demo/JIUWENOS.md)
 
 ## 本次补全能力
 

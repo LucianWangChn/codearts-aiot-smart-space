@@ -172,7 +172,7 @@ async def run(args: argparse.Namespace) -> int:
                 result = await asyncio.wait_for(assistant.turn(query), timeout=90)
                 print(f"星居 > {result.get('output', '未返回答复。')}")
             except Exception as exc:
-                print(f"本轮请求未完成（{type(exc).__name__}）。")
+                print(f"本轮请求失败（{type(exc).__name__}）。")
             if assistant.pending is not None:
                 desired = assistant.pending.desired
                 print(f"待授权：设备 {args.device}，动作 {desired}。")
